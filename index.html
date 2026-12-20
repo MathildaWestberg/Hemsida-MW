@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Westberg Skog – Skogsbruksplaner</title>
-<meta name="claude:search" content="Hemsida för ett konsultföretag som upprättar nya skogsbruksplaner och uppdaterar gamla åt privata skogsägare. Sidan förklarar vad planen innehåller, varför den ger bättre avkastning på sikt, hur arbetet går till och hur man tar kontakt. Gräddvit och mörkgrön design med en årsringslogga, en illustrerad granskog och en streckad avdelningsgräns som på en skogskarta.">
+<meta name="claude:search" content="Hemsida för ett konsultföretag som upprättar nya skogsbruksplaner och uppdaterar gamla åt privata skogsägare. Sidan förklarar vad planen innehåller, varför den ger bättre avkastning på sikt, hur arbetet går till och hur man tar kontakt. Gräddvit och mörkgrön design med en årsringslogga, ett foto av granskog i toppen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="bilder/arsring.png">
@@ -25,7 +25,7 @@
 
 <main id="top">
 <section class="hero">
-  <svg id="scene" viewBox="0 0 1600 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <img class="hero-img" src="bilder/hero.jpg" srcset="bilder/hero-liten.jpg 1200w, bilder/hero.jpg 2000w" sizes="100vw" alt="Granskog på en höjd i eftermiddagsljus" width="2000" height="1125" fetchpriority="high">
   <div class="wrap">
     <div class="tag">Skogsbruksplaner · Inventering · Rådgivning</div>
     <h1>Vet vad din skog är värd och vad den behöver</h1>
@@ -103,18 +103,19 @@
   <ol class="steps" id="steps"></ol>
 </div></section>
 
-<section><div class="wrap split">
+<section><div class="wrap split green">
   <div>
     <h2>Lönsam och hållbar på samma gång</h2>
     <p style="margin-top:16px">Skogsvårdslagen ger produktion och miljö samma vikt. I en grön skogsbruksplan får varje avdelning en målklass som visar hur den ska skötas. Då kan du ta hänsyn där det betyder mest, utan att tappa avkastning där skogen växer bäst.</p>
     <p>Vill du certifiera skogen enligt FSC eller PEFC krävs en grön skogsbruksplan. Certifierat virke ger pristillägg hos många virkesköpare.</p>
-  </div>
-  <ul class="legend">
+    <ul class="legend">
     <li><i style="background:var(--pg)">PG</i><div><b>Produktion, generell hänsyn</b><span>Huvuddelen av arealen hos de flesta skogsägare.</span></div></li>
     <li><i style="background:var(--pf)">PF</i><div><b>Produktion, förstärkt hänsyn</b><span>Vissa naturvärden får extra utrymme.</span></div></li>
     <li><i style="background:var(--ns)">NS</i><div><b>Naturvård med skötsel</b><span>Skötsel som utvecklar naturvärden, till exempel ädellöv eller hagmark.</span></div></li>
     <li><i style="background:var(--no)">NO</i><div><b>Naturvård, orört</b><span>Lämnas för fri utveckling, till exempel sumpskog eller gammal skog.</span></div></li>
   </ul>
+  </div>
+  <img class="photo" src="bilder/ung-gran.jpg" alt="Ung gran som växer upp i en tallskog med blåbärsris" width="1200" height="900" loading="lazy">
 </div></section>
 
 <section class="alt" id="fragor"><div class="wrap">
@@ -200,32 +201,6 @@ f.addEventListener('submit',e=>{e.preventDefault();ok.style.display='block';
   if(!f.namn.value.trim()||!f.kontaktvag.value.trim()){ok.textContent='Fyll i namn och telefon eller e-post.';return}
   ok.textContent='Formuläret är inte kopplat till någon e-post ännu, så inget har skickats. Det kopplas in när sidan läggs upp på en riktig adress.';});
 
-/* Hero: ljus, dimmig granskog med en avdelningsgräns */
-const svg=document.getElementById('scene'),W=1600;
-let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-const spruce=(x,base,h)=>{const w=h*.34,n=7;let d=`M${x} ${base-h}`;
-  for(let i=1;i<=n;i++){const y=base-h+h*i/n*.92,ww=w*i/n;d+=` L${x+ww} ${y} L${x+ww*.45} ${y-h*.02}`}
-  d+=` L${x+w*.12} ${base} L${x-w*.12} ${base}`;
-  for(let i=n;i>=1;i--){const y=base-h+h*i/n*.92,ww=w*i/n;d+=` L${x-ww*.45} ${y-h*.02} L${x-ww} ${y}`}
-  return d+'Z'};
-const layer=(fill,baseY,hMin,hMax,gap,bias)=>{let d='';
-  for(let x=-40;x<W+40;x+=gap*(.6+rnd()*.8)){
-    const k=Math.max(0,Math.min(1,(x/W-.25)/.75))**bias;
-    const h=hMin+(hMax-hMin)*(.35+.65*k)*(.7+rnd()*.3);
-    const b=baseY+rnd()*14; if(rnd()<.18+(1-k)*.45)continue; d+=spruce(x,b,h)}
-  return `<path d="${d}" fill="${fill}"/><rect x="0" y="${baseY+10}" width="${W}" height="${800-baseY}" fill="${fill}"/>`};
-svg.innerHTML=`<defs><radialGradient id="sun" cx="80%" cy="20%" r="32%"><stop offset="0" stop-color="#fff8dc" stop-opacity=".95"/><stop offset="1" stop-color="#fff8dc" stop-opacity="0"/></radialGradient>
-<linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcfbf4" stop-opacity="0"/><stop offset="1" stop-color="#fcfbf4" stop-opacity=".85"/></linearGradient></defs>
-<rect width="1600" height="800" fill="url(#sun)"/>
-${layer('var(--t1)',560,120,260,26,1.2)}
-<rect y="470" width="1600" height="140" fill="url(#mist)"/>
-${layer('var(--t2)',640,120,300,30,1)}
-<rect y="560" width="1600" height="120" fill="url(#mist)" opacity=".7"/>
-${layer('var(--t3)',690,110,330,34,.9)}
-${layer('var(--t4)',740,110,340,42,.85)}
-${layer('var(--t5)',790,120,400,52,.8)}
-<path id="border" d="M830 650 C890 570 1050 555 1170 580 C1260 600 1310 670 1280 730 C1240 795 1040 805 905 788 C820 775 785 710 830 650Z"/>
-<g class="maptag"><path d="M1100 486 L1115 572" stroke="var(--paper)" stroke-width="2"/><rect x="950" y="420" width="290" height="66" rx="2"/><text class="n" x="970" y="464">7</text><text x="1006" y="461">Gallring inom 2 år</text></g>`;
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

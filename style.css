@@ -61,32 +61,27 @@ nav .btn{margin-left:10px;min-height:44px;padding:0 20px;font-size:14px;color:va
 }
 @media(max-width:420px){.logo span{font-size:18px}.logo img{width:40px;height:40px}}
 
-/* Hero */
-.hero{position:relative;padding:0;min-height:min(92vh,800px);display:flex;overflow:hidden;background:linear-gradient(#fcfbf4,#eef0e2)}
-.hero svg{position:absolute;inset:0;width:100%;height:100%}
-.hero .wrap{position:relative;width:100%;padding-top:clamp(56px,11vh,120px);padding-bottom:340px}
-.hero h1{max-width:15ch;margin:18px 0 0}
-.hero p{font-size:19px;color:var(--mute);max-width:46ch;margin:24px 0 32px}
+/* Hero: foto av granskog med gräddvit toning från vänster, så att rubriken går att läsa */
+.hero{position:relative;padding:0;min-height:min(88vh,780px);display:flex;align-items:center;overflow:hidden;background:var(--paper)}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:
+  linear-gradient(90deg,var(--paper) 0%,rgba(250,248,238,.94) 30%,rgba(250,248,238,.55) 52%,rgba(250,248,238,0) 72%),
+  linear-gradient(0deg,rgba(250,248,238,.5),rgba(250,248,238,0) 18%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-top:72px;padding-bottom:88px}
+.hero h1{max-width:13ch;margin:18px 0 0}
+.hero p{font-size:19px;color:var(--text);max-width:44ch;margin:24px 0 32px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-#border{stroke:var(--paper);stroke-width:3;stroke-dasharray:10 9;fill:none;stroke-linecap:round}
-.maptag rect{fill:var(--paper);stroke:var(--ink);stroke-width:1.5}
-.maptag text{fill:var(--ink);font:500 19px Jost,sans-serif}
-.maptag .n{font:700 32px "Cormorant Garamond",serif}
-@media(prefers-reduced-motion:no-preference){
-  #border{animation:draw 2.4s .4s ease-out both}
-  .maptag{animation:fade .6s 2.4s both}
-}
-@keyframes draw{from{stroke-dashoffset:1400;opacity:0}to{stroke-dashoffset:0;opacity:1}}
-@keyframes fade{from{opacity:0}}
-@media(max-width:700px){
-  .maptag,#border{display:none}
-  .hero{min-height:0}
+.btn.line{background:rgba(250,248,238,.7)}
+@media(max-width:760px){
+  .hero{display:block;min-height:0}
+  .hero-img{position:static;height:300px;object-position:50% 70%}
+  .hero::before{inset:auto 0 0 0;height:300px;background:linear-gradient(180deg,var(--paper),rgba(250,248,238,0) 35%)}
+  .hero .wrap{padding-top:40px;padding-bottom:28px}
   .hero .tag{letter-spacing:.16em;font-size:12px}
-  .btn.line{background:var(--paper)}
-  .hero .wrap{padding-top:44px;padding-bottom:230px}
   .hero p{font-size:17px}
   .cta .btn{flex:1 1 100%}
 }
+@media(max-width:760px){.hero{display:flex;flex-direction:column-reverse}}
 
 /* Tjänster */
 .svc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1.5px solid var(--ink)}
@@ -140,6 +135,10 @@ figcaption{font-size:14px;color:var(--mute);padding:12px 14px}
   .steps li::before{grid-row:span 2;font-size:44px;margin:0}}
 
 /* Målklasser */
+.green{align-items:stretch}
+.green .legend{margin-top:28px}
+.photo{width:100%;height:100%;min-height:420px;object-fit:cover;object-position:60% 50%;border-radius:2px}
+@media(max-width:900px){.photo{height:auto;min-height:0;aspect-ratio:4/3}}
 .legend{list-style:none;margin:0;padding:0}
 .legend li{display:grid;grid-template-columns:60px minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px solid var(--rule)}
 .legend i{width:60px;height:42px;display:grid;place-items:center;font:600 15px var(--sans);letter-spacing:.1em;font-style:normal;color:var(--ink)}
