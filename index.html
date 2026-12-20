@@ -3,30 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MW Consulting – Skogsbruksplaner</title>
-<meta name="claude:search" content="Hemsida för ett konsultföretag som upprättar nya skogsbruksplaner och uppdaterar gamla åt privata skogsägare. Sidan förklarar vad planen innehåller, varför den ger bättre avkastning på sikt, hur arbetet går till och hur man tar kontakt. Ljus design med en illustrerad granskog och en blå avdelningsgräns som på en skogskarta.">
+<title>Westberg Skog – Skogsbruksplaner</title>
+<meta name="claude:search" content="Hemsida för ett konsultföretag som upprättar nya skogsbruksplaner och uppdaterar gamla åt privata skogsägare. Sidan förklarar vad planen innehåller, varför den ger bättre avkastning på sikt, hur arbetet går till och hur man tar kontakt. Gräddvit och mörkgrön design med en årsringslogga, en illustrerad granskog och en streckad avdelningsgräns som på en skogskarta.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="bilder/arsring.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header><div class="wrap">
-  <a class="logo" href="#top" aria-label="MW Consulting, till toppen">
-    <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="6" fill="#23402f"/><path d="M17 6l6.5 8.5h-3.2l5.2 6.5h-3.2l4.2 6H7.5l4.2-6H8.5l5.2-6h-3.2z" fill="#f7f8f4"/></svg>
-    MW Consulting</a>
-  <nav aria-label="Huvudmeny">
+  <a class="logo" href="#top" aria-label="Westberg Skog, till toppen">
+    <img src="bilder/arsring.png" alt="" width="46" height="46"><span>Westberg Skog</span></a>
+  <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Meny">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <nav id="nav" aria-label="Huvudmeny">
     <a href="#tjanster">Tjänster</a><a href="#varfor">Varför en plan</a><a href="#innehall">Innehåll</a><a href="#sa-gar-det-till">Så går det till</a><a href="#fragor">Frågor</a>
+    <a class="btn" href="#kontakt">Boka ett samtal</a>
   </nav>
-  <a class="btn" href="#kontakt">Boka ett samtal</a>
 </div></header>
 
 <main id="top">
 <section class="hero">
   <svg id="scene" viewBox="0 0 1600 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
   <div class="wrap">
+    <div class="tag">Skogsbruksplaner · Inventering · Rådgivning</div>
     <h1>Vet vad din skog är värd och vad den behöver</h1>
-    <p>MW Consulting upprättar nya skogsbruksplaner och uppdaterar gamla. Du får en karta över varje bestånd och en plan för vad som lönar sig att göra, och när.</p>
+    <p>Westberg Skog upprättar nya skogsbruksplaner och uppdaterar gamla. Du får en karta över varje bestånd och en plan för vad som lönar sig att göra, och när.</p>
     <div class="cta"><a class="btn" href="#kontakt">Beställ en skogsbruksplan</a><a class="btn line" href="#tjanster">Se tjänsterna</a></div>
   </div>
 </section>
@@ -50,7 +53,7 @@
   </div>
 </div></section>
 
-<section class="dark" id="varfor"><div class="wrap">
+<section class="dark" id="varfor"><img class="ring-bg" src="bilder/arsring.png" alt=""><div class="wrap">
   <div class="intro">
     <h2>Rätt åtgärd i rätt tid ger bäst avkastning i längden</h2>
     <p>En skog växer i 60 till 120 år. En röjning som skjuts upp gör nästa gallring dyrare och sämre betald, och en missad gallring ger klenare och mer stormkänsliga träd. Planen samlar alla bestånd på ett ställe, så att du ser var behoven är störst.</p>
@@ -61,22 +64,22 @@
 <section id="innehall"><div class="wrap split">
   <div>
     <h2>Det här står i planen</h2>
-    <p style="margin-top:16px;color:var(--mute)">Fastigheten delas in i avdelningar, alltså områden med likartad skog. Varje avdelning beskrivs och får ett åtgärdsförslag. Du får planen digitalt och som karta.</p>
+    <p class="lead">Fastigheten delas in i avdelningar, alltså områden med likartad skog. Varje avdelning beskrivs och får ett åtgärdsförslag. Du får planen digitalt och som karta.</p>
     <ul class="list" id="contents"></ul>
   </div>
   <figure class="map">
     <svg viewBox="0 0 560 320" role="img" aria-label="Exempel på avdelningskarta med fem avdelningar">
-      <rect width="560" height="320" fill="#f1f5ee"/>
-      <path d="M0 0h225l-22 128L0 160z" fill="#cfe0c7"/>
-      <path d="M225 0h185l-32 150-175-22z" fill="#92b789"/>
-      <path d="M410 0h150v182l-182-32z" fill="#e3ebb4"/>
-      <path d="M0 160l203-32 175 22-42 170H0z" fill="#5f8f5c"/>
-      <path d="M378 150l182 32v138H336z" fill="#b6d1e3"/>
-      <path d="M0 160l203-32 175 22 182 32M225 0l-22 128M410 0l-32 150-42 170" stroke="#1f5fbf" stroke-width="2.5" stroke-dasharray="7 6" fill="none"/>
+      <rect width="560" height="320" fill="#f6f4e8"/>
+      <path d="M0 0h225l-22 128L0 160z" fill="#dfe3cf"/>
+      <path d="M225 0h185l-32 150-175-22z" fill="#a7b591"/>
+      <path d="M410 0h150v182l-182-32z" fill="#e9e1bd"/>
+      <path d="M0 160l203-32 175 22-42 170H0z" fill="#4a5c3b"/>
+      <path d="M378 150l182 32v138H336z" fill="#c9d6d2"/>
+      <path d="M0 160l203-32 175 22 182 32M225 0l-22 128M410 0l-32 150-42 170" stroke="#faf8ee" stroke-width="3" stroke-dasharray="7 6" fill="none"/>
       <text class="num" x="70" y="62">1</text><text x="70" y="84">Röjning</text>
       <text class="num" x="260" y="62">2</text><text x="260" y="84">Gallring</text>
       <text class="num" x="440" y="72">3</text><text x="440" y="94">Plantering</text>
-      <text class="num" x="60" y="232">4</text><text x="60" y="254" fill="#fff" style="fill:#fff">Slutavverkning</text>
+      <text class="num" x="60" y="232" style="fill:#faf8ee">4</text><text x="60" y="254" style="fill:#faf8ee">Slutavverkning</text>
       <text class="num" x="400" y="242">5</text><text x="400" y="264">Naturvård</text>
     </svg>
     <div style="overflow-x:auto"><table>
@@ -88,11 +91,11 @@
         <tr><td>4</td><td>85 år</td><td>Gran</td><td>Slutavverkning om 3–5 år</td></tr>
         <tr><td>5</td><td>110 år</td><td>Lövsumpskog</td><td>Fri utveckling</td></tr>
       </tbody></table></div>
-    <figcaption>Förenklat exempel. Blå text visar åtgärder som är mest bråttom.</figcaption>
+    <figcaption>Förenklat exempel. Brun text visar åtgärder som är mest bråttom.</figcaption>
   </figure>
 </div></section>
 
-<section class="moss" id="sa-gar-det-till"><div class="wrap">
+<section class="alt" id="sa-gar-det-till"><div class="wrap">
   <div class="intro">
     <h2>Från första samtal till färdig plan</h2>
     <p>Du är välkommen att följa med ut i skogen. Fältdagen är ett bra tillfälle att ställa frågor och lära känna sin skog bättre.</p>
@@ -114,7 +117,7 @@
   </ul>
 </div></section>
 
-<section class="moss" id="fragor"><div class="wrap">
+<section class="alt" id="fragor"><div class="wrap">
   <div class="faq">
     <h2 style="margin-bottom:32px">Vanliga frågor</h2>
     <div id="faq"></div>
@@ -149,8 +152,8 @@
 </main>
 
 <footer><div class="wrap">
-  <span>© <span id="yr"></span> MW Consulting. Skogsbruksplaner för privata skogsägare.</span>
-  <a href="#top">Till toppen</a>
+  <img src="bilder/logga.png" alt="Westberg Skog – skogsbruksplaner, inventering, rådgivning" width="900" height="317" loading="lazy">
+  <small>© <span id="yr"></span> Westberg Skog · <a href="#top">Till toppen</a></small>
 </div></footer>
 
 <script>
@@ -182,11 +185,14 @@ const faq=[
  ['Min gamla plan är inaktuell. Måste jag börja om från början?','Nej. En äldre plan är ett bra underlag. Avdelningsindelningen kan ofta behållas eller justeras, och fokus läggs på det som har förändrats. Det gör en uppdatering smidigare än en helt ny plan.'],
  ['Behöver jag ha en skogsbruksplan?','Det finns inget lagkrav för privata skogsägare. Men utan plan är det svårt att veta vad skogen är värd och vilka åtgärder som lönar sig mest. För certifiering enligt FSC eller PEFC krävs en grön skogsbruksplan.'],
  ['Vad kostar det?','Priset beror främst på fastighetens storlek, hur uppdelad den är och om det är en ny plan eller en uppdatering. Hör av dig för en offert.'],
- ['Vad är skillnaden mot en plan från en virkesköpare?','Som fristående konsult har MW Consulting inget eget intresse av att köpa ditt virke. Planen tas fram utifrån dina mål, och du kan använda den för att begära anbud från vem du vill.'],
+ ['Vad är skillnaden mot en plan från en virkesköpare?','Som fristående konsult har Westberg Skog inget eget intresse av att köpa ditt virke. Planen tas fram utifrån dina mål, och du kan använda den för att begära anbud från vem du vill.'],
  ['Kan jag se planen i mobilen?','Ja, planen levereras digitalt så att du kan ha karta och beståndsdata med dig ute i skogen.']
 ];
 document.getElementById('faq').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
+const nav=document.getElementById('nav'),mb=document.getElementById('menu');
+mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');mb.setAttribute('aria-expanded',false)}});
 document.getElementById('yr').textContent=new Date().getFullYear();
 
 const f=document.getElementById('f'),ok=document.getElementById('ok');
@@ -208,17 +214,18 @@ const layer=(fill,baseY,hMin,hMax,gap,bias)=>{let d='';
     const h=hMin+(hMax-hMin)*(.35+.65*k)*(.7+rnd()*.3);
     const b=baseY+rnd()*14; if(rnd()<.18+(1-k)*.45)continue; d+=spruce(x,b,h)}
   return `<path d="${d}" fill="${fill}"/><rect x="0" y="${baseY+10}" width="${W}" height="${800-baseY}" fill="${fill}"/>`};
-svg.innerHTML=`<defs><radialGradient id="sun" cx="80%" cy="20%" r="32%"><stop offset="0" stop-color="var(--sun)" stop-opacity=".95"/><stop offset="1" stop-color="var(--sun)" stop-opacity="0"/></radialGradient>
-<linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)" stop-opacity="0"/><stop offset="1" stop-color="var(--sky1)" stop-opacity=".85"/></linearGradient></defs>
+svg.innerHTML=`<defs><radialGradient id="sun" cx="80%" cy="20%" r="32%"><stop offset="0" stop-color="#fff8dc" stop-opacity=".95"/><stop offset="1" stop-color="#fff8dc" stop-opacity="0"/></radialGradient>
+<linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcfbf4" stop-opacity="0"/><stop offset="1" stop-color="#fcfbf4" stop-opacity=".85"/></linearGradient></defs>
 <rect width="1600" height="800" fill="url(#sun)"/>
 ${layer('var(--t1)',560,120,260,26,1.2)}
 <rect y="470" width="1600" height="140" fill="url(#mist)"/>
 ${layer('var(--t2)',640,120,300,30,1)}
 <rect y="560" width="1600" height="120" fill="url(#mist)" opacity=".7"/>
-${layer('var(--t3)',715,110,330,38,.9)}
-${layer('var(--t4)',790,120,400,52,.8)}
-<path id="border" d="M930 640 C990 560 1150 545 1270 570 C1360 590 1410 660 1380 720 C1340 785 1140 795 1005 778 C920 765 885 700 930 640Z"/>
-<g class="maptag"><path d="M1200 476 L1215 562" stroke="var(--mark)" stroke-width="2"/><rect x="1050" y="410" width="300" height="66" rx="4"/><text class="n" x="1070" y="454">7</text><text x="1106" y="451">Gallring inom 2 år</text></g>`;
+${layer('var(--t3)',690,110,330,34,.9)}
+${layer('var(--t4)',740,110,340,42,.85)}
+${layer('var(--t5)',790,120,400,52,.8)}
+<path id="border" d="M830 650 C890 570 1050 555 1170 580 C1260 600 1310 670 1280 730 C1240 795 1040 805 905 788 C820 775 785 710 830 650Z"/>
+<g class="maptag"><path d="M1100 486 L1115 572" stroke="var(--paper)" stroke-width="2"/><rect x="950" y="420" width="290" height="66" rx="2"/><text class="n" x="970" y="464">7</text><text x="1006" y="461">Gallring inom 2 år</text></g>`;
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
