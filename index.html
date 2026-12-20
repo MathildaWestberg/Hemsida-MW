@@ -18,7 +18,7 @@
   <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Meny">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   <nav id="nav" aria-label="Huvudmeny">
-    <a href="#tjanster">Tjänster</a><a href="#varfor">Varför en plan</a><a href="#innehall">Innehåll</a><a href="#sa-gar-det-till">Så går det till</a><a href="#fragor">Frågor</a>
+    <a href="#tjanster">Tjänster</a><a href="#varfor">Varför en plan</a><a href="#sa-gar-det-till">Så går det till</a><a href="#om-mig">Om mig</a><a href="#fragor">Frågor</a>
     <a class="btn" href="#kontakt">Boka ett samtal</a>
   </nav>
 </div></header>
@@ -118,7 +118,22 @@
   <img class="photo" src="bilder/ung-gran.jpg" alt="Ung gran som växer upp i en tallskog med blåbärsris" width="1200" height="900" loading="lazy">
 </div></section>
 
-<section class="alt" id="fragor"><div class="wrap">
+<section class="alt" id="om-mig"><div class="wrap split about">
+  <div class="portrait has-photo"><img src="bilder/mathilda.jpg" alt="Mathilda Westberg" width="800" height="1000" loading="lazy"></div>
+  <div>
+    <h2>Hej, jag heter Mathilda Westberg</h2>
+    <p class="lead">Jag driver Westberg Skog och hjälper privata skogsägare att få en tydlig bild av sin skog och en plan för hur den kan skötas för bästa avkastning på sikt.</p>
+    <p>Jag kommer från Örnsköldsvik och är uppvuxen med skog. I dag äger jag själv skog, så jag vet hur det är att stå inför beslut om gallring, avverkning och föryngring och vilja göra rätt för både ekonomin och kommande generationer.</p>
+    <p>Jag är utbildad civilekonom och arbetar även som projektledare. Just nu utbildar jag mig till skogsplanerare för att bredda min kunskap inom skogsvård. Med mig får du en plan där både skogen och ekonomin får plats.</p>
+    <dl class="facts">
+      <dt>Utbildning</dt><dd>Civilekonom. Studerar till skogsplanerare.</dd>
+      <dt>Bakgrund</dt><dd>Skogsägare, uppvuxen med skog. Projektledare.</dd>
+      <dt>Verksam i</dt><dd>Örnsköldsvik med omnejd</dd>
+    </dl>
+  </div>
+</div></section>
+
+<section id="fragor"><div class="wrap">
   <div class="faq">
     <h2 style="margin-bottom:32px">Vanliga frågor</h2>
     <div id="faq"></div>
@@ -130,9 +145,9 @@
     <h2>Berätta om din skog</h2>
     <p style="margin-top:16px">Hör av dig så pratar vi om din fastighet, dina mål och vad du vill få ut av skogen. Första samtalet är förutsättningslöst.</p>
     <dl>
-      <dt>Telefon</dt><dd>Lägg in telefonnummer</dd>
-      <dt>E-post</dt><dd>Lägg in e-postadress</dd>
-      <dt>Område</dt><dd>Lägg in län eller orter du arbetar i</dd>
+      <dt>Telefon</dt><dd><a href="tel:+46761180150">076-118 01 50</a></dd>
+      <dt>E-post</dt><dd><a href="mailto:mathilda.westberg@outlook.com">mathilda.westberg@outlook.com</a></dd>
+      <dt>Område</dt><dd>Örnsköldsvik med omnejd</dd>
     </dl>
   </div>
   <!-- Kontaktformulär via Formspree (formulär-id xoewkjod). -->
@@ -150,6 +165,7 @@
     <label>Kommun eller fastighet<input id="plats" name="plats"></label>
     <label>Vad vill du ha hjälp med?<textarea id="meddelande" name="meddelande"></textarea></label>
     <button class="btn" type="submit">Skicka förfrågan</button>
+    <small class="privacy">Uppgifterna används bara för att svara på din förfrågan. Läs mer om hur de hanteras i <a href="integritet.html">integritetspolicyn</a>.</small>
     <p id="ok" role="status"></p>
   </form>
 </div></section>
@@ -157,17 +173,17 @@
 
 <footer><div class="wrap">
   <img src="bilder/logga.png" alt="Westberg Skog – skogsbruksplaner, inventering, rådgivning" width="900" height="317" loading="lazy">
-  <small>© <span id="yr"></span> Westberg Skog · <a href="#top">Till toppen</a></small>
+  <small>© <span id="yr"></span> Westberg Skog · Org.nr 960916-2046 · Godkänd för F-skatt<br><a href="integritet.html">Integritetspolicy</a> · <a href="#top">Till toppen</a></small>
 </div></footer>
 
 <script>
 {
 const benefits=[
- ['Jämnare intäkter','Se när gallringar och avverkningar blir aktuella och sprid inkomsterna över åren. Det ger stabilare ekonomi och enklare skatteplanering med skogskonto och skogsavdrag.'],
+ ['Underlag för att låna på skogen','Banken vill veta vad skogen är värd innan den lånar ut pengar med fastigheten som säkerhet. Planens uppgifter om virkesförråd, tillväxt och avverkningsmöjligheter är ett viktigt underlag vid lån och värdering.'],
+ ['Jämnare intäkter','Se när gallringar och avverkningar blir aktuella och sprid inkomsterna över åren. Med egna siffror kan du också jämföra anbud från virkesköpare på lika villkor.'],
  ['Högre tillväxt','Röjning och gallring i rätt tid ger fler och grövre stammar av bättre kvalitet, och bättre betalt per kubikmeter.'],
- ['Koll på skogens värde','Virkesförråd och tillväxt per avdelning är underlag för värdering vid lån, försäljning, arv eller generationsskifte.'],
+ ['Tryggare vid försäljning och arv','Planen visar vad fastigheten innehåller och är ett underlag för värdering vid försäljning, arv eller generationsskifte.'],
  ['Mindre risk för skador','Planen pekar ut bestånd som är känsliga för storm, granbarkborre eller rotröta, så att du kan agera i tid.'],
- ['Starkare vid förhandling','Med egna siffror kan du jämföra anbud från olika virkesköpare och entreprenörer på lika villkor.'],
  ['Natur och certifiering','Värdefulla miljöer blir synliga, och du får underlag för FSC- eller PEFC-certifiering.']
 ];
 document.getElementById('benefits').innerHTML=benefits.map(([h,p])=>`<li><h3>${h}</h3><p>${p}</p></li>`).join('');
@@ -188,6 +204,7 @@ const faq=[
  ['Hur länge gäller en skogsbruksplan?','En plan sträcker sig normalt över tio år. Efter större åtgärder, som en avverkning, är det bra att uppdatera berörda avdelningar så att planen stämmer med verkligheten.'],
  ['Min gamla plan är inaktuell. Måste jag börja om från början?','Nej. En äldre plan är ett bra underlag. Avdelningsindelningen kan ofta behållas eller justeras, och fokus läggs på det som har förändrats. Det gör en uppdatering smidigare än en helt ny plan.'],
  ['Behöver jag ha en skogsbruksplan?','Det finns inget lagkrav för privata skogsägare. Men utan plan är det svårt att veta vad skogen är värd och vilka åtgärder som lönar sig mest. För certifiering enligt FSC eller PEFC krävs en grön skogsbruksplan.'],
+ ['Kan jag använda planen när jag ska låna på skogen?','Ja. När du vill låna med skogsfastigheten som säkerhet vill banken ofta se en aktuell skogsbruksplan eller en värdering. Planens uppgifter om virkesförråd och avverkningsmöjligheter gör det lättare för banken att bedöma fastighetens värde. Är planen gammal kan en uppdatering vara ett bra första steg.'],
  ['Vad kostar det?','Priset beror främst på fastighetens storlek, hur uppdelad den är och om det är en ny plan eller en uppdatering. Hör av dig för en offert.'],
  ['Vad är skillnaden mot en plan från en virkesköpare?','Som fristående konsult har Westberg Skog inget eget intresse av att köpa ditt virke. Planen tas fram utifrån dina mål, och du kan använda den för att begära anbud från vem du vill.'],
  ['Kan jag se planen i mobilen?','Ja, planen levereras digitalt så att du kan ha karta och beståndsdata med dig ute i skogen.']
