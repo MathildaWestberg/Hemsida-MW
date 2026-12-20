@@ -135,7 +135,10 @@
       <dt>Område</dt><dd>Lägg in län eller orter du arbetar i</dd>
     </dl>
   </div>
-  <form id="f" novalidate>
+  <!-- Kontaktformulär via Formspree (formulär-id xoewkjod). -->
+  <form id="f" action="https://formspree.io/f/xoewkjod" method="POST" novalidate>
+    <input type="hidden" name="_subject" value="Ny förfrågan från hemsidan">
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
     <div class="row">
       <label>Namn<input id="namn" name="namn" autocomplete="name" required></label>
       <label>Telefon eller e-post<input id="kontaktvag" name="kontaktvag" required></label>
@@ -196,10 +199,17 @@ mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttr
 nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');mb.setAttribute('aria-expanded',false)}});
 document.getElementById('yr').textContent=new Date().getFullYear();
 
-const f=document.getElementById('f'),ok=document.getElementById('ok');
-f.addEventListener('submit',e=>{e.preventDefault();ok.style.display='block';
+const f=document.getElementById('f'),ok=document.getElementById('ok'),sb=f.querySelector('button[type=submit]');
+f.addEventListener('submit',async e=>{e.preventDefault();ok.style.display='block';
   if(!f.namn.value.trim()||!f.kontaktvag.value.trim()){ok.textContent='Fyll i namn och telefon eller e-post.';return}
-  ok.textContent='Formuläret är inte kopplat till någon e-post ännu, så inget har skickats. Det kopplas in när sidan läggs upp på en riktig adress.';});
+  if(f.action.includes('DITT-ID')){ok.textContent='Formuläret är inte kopplat än: lägg in ditt Formspree-id i index.html.';return}
+  const data=new FormData(f);const kv=f.kontaktvag.value.trim();if(kv.includes('@'))data.append('email',kv);
+  sb.disabled=true;ok.textContent='Skickar förfrågan …';
+  try{const r=await fetch(f.action,{method:'POST',body:data,headers:{Accept:'application/json'}});
+    if(r.ok){f.reset();ok.textContent='Tack! Din förfrågan är skickad. Du får svar så snart som möjligt.'}
+    else ok.textContent='Förfrågan kunde inte skickas. Försök igen om en stund, eller hör av dig via telefon eller e-post.'}
+  catch{ok.textContent='Förfrågan kunde inte skickas eftersom anslutningen bröts. Kontrollera internetanslutningen och försök igen.'}
+  finally{sb.disabled=false}});
 
 }
 </script>
